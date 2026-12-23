@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1220"><link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css"><title>FlashQ</title>
+  <link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="FlashQ">
+</head>
+<body>
+<header><div class="brand"><img src="icon-192.png" alt="">FlashQ</div><span id="connection" class="pill">غير متصل</span></header>
+<main>
+  <section class="hero"><p class="eyebrow">نظام تنظيم أدوار المندوبين</p><h1>أهلاً بيك 👋</h1><p>حجز تلقائي عند الوصول إلى نطاق الفرع.</p></section>
+  <section class="panel" id="loginPanel">
+    <h2>تسجيل دخول المندوب</h2>
+    <label>رقم المندوب أو البريد الإلكتروني<input id="email" type="email" placeholder="name@example.com"></label>
+    <label>كلمة المرور<input id="password" type="password" placeholder="كلمة المرور"></label>
+    <button id="loginBtn">دخول</button><p class="hint">يلزم إعداد مشروع قاعدة البيانات أولاً وإضافة حسابات المندوبين من الإدارة.</p>
+  </section>
+  <section class="panel hidden" id="riderPanel">
+    <div class="row"><h2>حالة المندوب</h2><button class="secondary" id="logoutBtn">خروج</button></div>
+    <div class="status" id="status">في انتظار تفعيل الموقع</div>
+    <div class="ticket"><small>رقم دورك الحالي</small><strong id="ticket">—</strong><small id="queueDate">—</small></div>
+    <p id="message" class="hint">اسمح بالوصول للموقع واترك الصفحة مفتوحة أثناء العمل.</p>
+    <button id="locationBtn">تفعيل متابعة الموقع</button>
+  </section>
+  <section class="panel hidden" id="adminPanel">
+    <div class="row"><h2>لوحة الفرع</h2><button class="secondary" id="adminLogout">خروج</button></div>
+    <div class="stats"><div><strong id="waitingCount">0</strong><small>في الانتظار</small></div><div><strong id="activeCount">0</strong><small>إجمالي حجوزات اليوم</small></div></div>
+    <div class="row"><h3>الطابور الحالي</h3><button class="secondary" id="refreshBtn">تحديث</button></div>
+    <div id="queueList" class="queue-list">لا توجد حجوزات بعد.</div>
+    <p class="hint">إجراءات الإدارة مثل استدعاء/إنهاء الدور تضاف بعد تثبيت آلية التشغيل مع الفرع.</p>
+  </section>
+</main>
+<footer>FlashQ</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+</body></html>
