@@ -1,0 +1,17 @@
+name: Build APK
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.7' }
+      - run: unzip -o flashq-android.zip -d android && cd android && gradle assembleDebug
+      - run: cp android/app/build/outputs/apk/debug/app-debug.apk FlashQ.apk && gh release create v${{ github.run_number }} FlashQ.apk --title FlashQ --notes APK
+        env:
+          GH_TOKEN: ${{ github.token }}
